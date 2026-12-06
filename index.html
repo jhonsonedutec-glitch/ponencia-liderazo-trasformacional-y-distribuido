@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,6 +34,7 @@
     };
   </script>
 
+  <!-- Todo el CSS del documento encerrado en una única etiqueta style -->
   <style>
     html, body {
       margin: 0;
@@ -50,14 +51,14 @@
       font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
     }
 
-    /* Diapositivas 16:9 sin scroll interno en pantallas de proyección */
+    /* Diapositivas 16:9 optimizadas para proyección sin scroll en escritorio */
     .slide {
       position: absolute;
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px) scale(0.995);
-      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(10px) scale(0.994);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -70,12 +71,13 @@
       z-index: 10;
     }
 
-    @media (max-height: 640px), (max-width: 900px) {
+    @media (max-height: 670px), (max-width: 960px) {
       .slide {
         overflow-y: auto;
       }
     }
 
+    /* Fondos institucionales (oscuro en portada/cierre y claro en contenido) */
     .bg-institutional {
       background:
         radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 42%),
@@ -97,9 +99,39 @@
         #F8FAFC;
     }
 
-    /* Tarjetas interactivas */
+    /* Medallones circulares de logos institucionales con compensación exacta */
+    .logo-circle-badge {
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      padding: 0;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 0 0 6px rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-circle-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transform-origin: center center;
+    }
+
+    .logo-unifslb {
+      transform: scale(1.56);
+    }
+
+    .logo-edutec {
+      transform: scale(1.03);
+    }
+
+    /* Tarjetas interactivas: Dimensiones (Slide 5) */
     .dim-card {
-      transition: all 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
     .dim-card:hover {
       border-color: #10B981;
@@ -111,11 +143,50 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16), 0 10px 20px -8px rgba(11, 31, 58, 0.14);
     }
 
+    /* Tarjetas interactivas: 4 Pilares de Fundamentación (Slide 7) */
+    .pillar-btn {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+    }
+    .pillar-btn:hover {
+      transform: translateY(-3px);
+      border-color: #10B981;
+      box-shadow: 0 12px 24px -10px rgba(11, 31, 58, 0.18);
+    }
+    .pillar-btn.active-pillar {
+      background-color: #0B1F3A;
+      border-color: #10B981;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 14px 28px -10px rgba(11, 31, 58, 0.38);
+    }
+    .pillar-btn.active-pillar .pillar-title {
+      color: #FFFFFF;
+    }
+    .pillar-btn.active-pillar .pillar-sub {
+      color: #CBD5E1;
+    }
+    .pillar-btn.active-pillar .pillar-icon {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+    .pillar-btn.active-pillar .pillar-badge {
+      background-color: rgba(251, 191, 36, 0.18);
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .pillar-btn.active-pillar .pillar-dot {
+      display: inline-block;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* Tarjetas interactivas: Flujo Operativo QR (Slide 9) */
     .flow-step {
-      transition: all 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
     .flow-step:hover {
       border-color: #0B1F3A;
+      transform: translateY(-2px);
     }
     .flow-step.active-step {
       border-color: #0B1F3A;
@@ -131,6 +202,7 @@
       color: #CBD5E1;
     }
 
+    /* Scrollbar discreta para paneles/modales */
     .custom-scroll::-webkit-scrollbar {
       width: 5px;
     }
@@ -139,37 +211,140 @@
       border-radius: 999px;
     }
 
-    /* Medallones circulares con borde blanco nítido y compensación exacta de escala */
-    .logo-circle-badge {
-      border-radius: 9999px;
-      background-color: #FFFFFF;
-      padding: 0;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 0 0 6px rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .logo-circle-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transform-origin: center center;
-    }
-    .logo-unifslb {
-      transform: scale(1.56);
-    }
-    .logo-edutec {
-      transform: scale(1.03);
-    }
-
-    /* Modal con difuminado de fondo */
+    /* Modales con desenfoque */
     .modal-backdrop {
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Menú de navegación retráctil inteligente (transición suave 0.3s) */
+    .nav-retractable {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .nav-hidden-right {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(18px) scale(0.96);
+    }
+    .nav-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    /* Keyframes para animaciones fluidas y visualizaciones SVG */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pillarFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.55;
+      }
+    }
+
+    @keyframes drawLine {
+      from {
+        stroke-dashoffset: 160;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes fillDonut {
+      from {
+        stroke-dashoffset: 251.33;
+      }
+      to {
+        stroke-dashoffset: 193.42;
+      }
+    }
+
+    @keyframes growBar {
+      from {
+        width: 0%;
+      }
+      to {
+        width: var(--target-w, 100%);
+      }
+    }
+
+    /* Animación escalonada al entrar en cada diapositiva */
+    .slide.active .stagger-group > * {
+      animation: fadeSlideUp 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .slide.active .stagger-group > *:nth-child(1) { animation-delay: 0.04s; }
+    .slide.active .stagger-group > *:nth-child(2) { animation-delay: 0.10s; }
+    .slide.active .stagger-group > *:nth-child(3) { animation-delay: 0.16s; }
+    .slide.active .stagger-group > *:nth-child(4) { animation-delay: 0.22s; }
+    .slide.active .stagger-group > *:nth-child(5) { animation-delay: 0.28s; }
+    .slide.active .stagger-group > *:nth-child(6) { animation-delay: 0.34s; }
+
+    .pillar-stage-animate {
+      animation: pillarFadeSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .svg-draw-line {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: drawLine 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+
+    .svg-donut-ring {
+      stroke-dasharray: 251.33;
+      stroke-dashoffset: 251.33;
+      animation: fillDonut 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .anim-bar-fill {
+      width: 0%;
+      animation: growBar 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+    }
+
+    .metric-pop {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    /* Accesibilidad: respetar preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .anim-bar-fill {
+        width: var(--target-w, 100%) !important;
+      }
+      .svg-draw-line {
+        stroke-dashoffset: 0 !important;
+      }
+      .svg-donut-ring {
+        stroke-dashoffset: 193.42 !important;
+      }
     }
   </style>
 </head>
@@ -177,34 +352,34 @@
 
   <!-- Barra de progreso superior ultra fina -->
   <div class="fixed top-0 left-0 right-0 h-1 bg-slate-900/20 z-50">
-    <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-300" style="width: 8.33%;"></div>
+    <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-300" style="width: 7.69%;"></div>
   </div>
 
-  <!-- Viewport principal 100% pantalla -->
+  <!-- Contenedor principal de las 13 diapositivas -->
   <main id="slidesViewport" class="relative w-full h-screen overflow-hidden">
 
     <!-- =================================================================== -->
-    <!-- SLIDE 1: PORTADA INSTITUCIONAL                                      -->
+    <!-- SLIDE 1: PORTADA INSTITUCIONAL (PERFILES EN HTML ESTÁTICO)          -->
     <!-- =================================================================== -->
     <section class="slide active bg-institutional bg-grid-dark text-white" data-title="Portada Institucional" data-speaker="Gildemister Julca Ramos">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-6 lg:py-8 flex flex-col justify-between">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 py-6 lg:py-8 flex flex-col justify-between">
 
-        <!-- Encabezado simétrico de 3 columnas: Logo UNIFSLB | Texto Centrado | Logo EDUTEC -->
-        <header class="grid grid-cols-[auto_1fr_auto] items-center gap-6 border-b border-white/10 pb-5">
-          <div class="logo-circle-badge w-28 h-28">
+        <!-- Encabezado simétrico de 3 columnas -->
+        <header class="grid grid-cols-[auto_1fr_auto] items-center gap-4 sm:gap-6 border-b border-white/10 pb-5">
+          <div class="logo-circle-badge w-20 h-20 sm:w-28 sm:h-28">
             <img src="https://i.ibb.co/8D64vLy1/l-OGO-UNIFSLB.png" alt="Logo UNIFSLB" class="logo-unifslb" onerror="this.style.display='none'" />
           </div>
 
           <div class="text-center px-2">
-            <p class="font-display text-sm sm:text-base lg:text-xl font-extrabold tracking-wide uppercase text-[#34D399] leading-snug">
+            <p class="font-display text-xs sm:text-base lg:text-xl font-extrabold tracking-wide uppercase text-[#34D399] leading-snug">
               UNIVERSIDAD NACIONAL INTERCULTURAL FABIOLA SALAZAR LEGUÍA DE BAGUA
             </p>
-            <p class="text-xs sm:text-sm lg:text-base text-[#E2E8F0] font-medium mt-1">
+            <p class="text-[11px] sm:text-sm lg:text-base text-[#E2E8F0] font-medium mt-1">
               Facultad de Ciencias Sociales y Empresariales · Escuela Profesional de Educación Tecnológica
             </p>
           </div>
 
-          <div class="logo-circle-badge w-28 h-28">
+          <div class="logo-circle-badge w-20 h-20 sm:w-28 sm:h-28">
             <img src="https://i.ibb.co/VcK5P2G7/Logo-edutec-sin-fondo.png" alt="Logo EDUTEC" class="logo-edutec" onerror="this.style.display='none'" />
           </div>
         </header>
@@ -212,11 +387,11 @@
         <!-- Cuerpo central -->
         <div class="my-auto py-2">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs lg:text-sm font-semibold mb-4">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Taller Académico: “Liderazgo transformador con enfoque intercultural e inclusivo para una educación básica regular de calidad 2026”
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span>Taller Académico: “Liderazgo transformador con enfoque intercultural e inclusivo para una educación básica regular de calidad 2026”</span>
           </div>
 
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.15] tracking-tight text-white max-w-5xl">
+          <h1 class="font-display text-2xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.15] tracking-tight text-white max-w-5xl">
             Liderazgo transformacional y distribuido en el uso de las TIC para la gestión patrimonial mediante el sistema
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#FBBF24]">SIGI-AIP MAMM</span>
           </h1>
@@ -230,15 +405,64 @@
           </p>
         </div>
 
-        <!-- Franja inferior: 3 Ponentes con fotos circulares + Docente del Curso -->
+        <!-- Franja inferior: 3 Ponentes en HTML estático + Docente del Curso -->
         <footer class="border-t border-white/10 pt-5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <div class="lg:col-span-9">
               <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2.5">
-                Equipo Ponente — Proyecto Integrador
+                EQUIPO PONENTE — PROYECTO INTEGRADOR
               </p>
-              <div id="coverSpeakersGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <!-- Renderizado dinámico desde PONENTES_CONFIG -->
+              <div class="stagger-group grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <!-- Ponente 1: Gildemister Julca Ramos -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3.5">
+                  <div class="relative w-[68px] h-[68px] rounded-full border-2 border-[#34D399] bg-navy-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+                    <img
+                      src="https://i.ibb.co/NnTN7Q5k/Retrato-profesional-de-educaci-n-tecnol-gica.png"
+                      alt="Gildemister Julca Ramos"
+                      class="w-full h-full object-cover object-top"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-lg text-emerald-300">GJ</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-display text-sm font-bold text-white leading-snug">Gildemister Julca Ramos</p>
+                    <p class="text-[11px] text-emerald-300/90 font-medium mt-0.5 leading-snug">Arquitectura TIC y Demostración</p>
+                  </div>
+                </div>
+
+                <!-- Ponente 2: Lesly Jahaira Cuñachi Pinchupea -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3.5">
+                  <div class="relative w-[68px] h-[68px] rounded-full border-2 border-[#34D399] bg-navy-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+                    <img
+                      src="https://i.ibb.co/Txdjp8f2/Retrato-profesional-en-c-rculo.png"
+                      alt="Lesly Jahaira Cuñachi Pinchupea"
+                      class="w-full h-full object-cover object-top"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-lg text-emerald-300">LC</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-display text-sm font-bold text-white leading-snug">Lesly Jahaira Cuñachi Pinchupea</p>
+                    <p class="text-[11px] text-emerald-300/90 font-medium mt-0.5 leading-snug">Objetivos, Liderazgo e Interculturalidad</p>
+                  </div>
+                </div>
+
+                <!-- Ponente 3: Antony Tsakim Agkuash -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3.5">
+                  <div class="relative w-[68px] h-[68px] rounded-full border-2 border-[#34D399] bg-navy-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+                    <img
+                      src="https://i.ibb.co/Xk4RjyD1/Retrato-profesional-en-traje-oscuro.png"
+                      alt="Antony Tsakim Agkuash"
+                      class="w-full h-full object-cover object-top"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-lg text-emerald-300">AT</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-display text-sm font-bold text-white leading-snug">Antony Tsakim Agkuash</p>
+                    <p class="text-[11px] text-emerald-300/90 font-medium mt-0.5 leading-snug">Metodología, Evaluación y Sostenibilidad</p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -258,16 +482,16 @@
     <!-- SLIDE 2: 01 · CONTEXTO Y DIAGNÓSTICO                                -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Contexto y Diagnóstico (AIP MAMM)" data-speaker="Gildemister Julca Ramos">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">01 · Contexto y Diagnóstico</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">El Desafío Patrimonial en el AIP</h2>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">El Desafío Patrimonial en el AIP</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">I.E.E. Manuel Antonio Mesones Muro · UGEL Bagua</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
+        <div class="stagger-group grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
           <div class="lg:col-span-5 bg-navy-900 text-white rounded-3xl p-6 shadow-lg flex flex-col justify-between">
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Escenario de Intervención</p>
@@ -324,16 +548,16 @@
     <!-- SLIDE 3: 02 · PROPÓSITO (LOS 3 OBJETIVOS CLAVES)                    -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Los 3 Objetivos Claves" data-speaker="Lesly Jahaira Cuñachi Pinchupea">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">02 · Propósito</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Los 3 Objetivos Claves del Proyecto Integrador</h2>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Los 3 Objetivos Claves del Proyecto Integrador</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">Articulación de Personas, Tecnología y Evidencia</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
+        <div class="stagger-group grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-navy-900"></div>
             <div>
@@ -399,16 +623,16 @@
     <!-- SLIDE 4: 03 · ESENCIA DEL LIDERAZGO                                 -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Esencia del Liderazgo Transformacional" data-speaker="Lesly Jahaira Cuñachi Pinchupea">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">03 · Esencia del Liderazgo</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Liderazgo Transformacional: Más Allá de la Jerarquía</h2>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Liderazgo Transformacional: Más Allá de la Jerarquía</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">4 Pilares Fundamentales</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+        <div class="stagger-group grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">01 · Dos Condiciones Base</span>
@@ -467,17 +691,17 @@
     <!-- SLIDE 5: 04 · MARCO TEÓRICO I                                       -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Marco Teórico I: Dimensiones y Clima Emocional" data-speaker="Lesly Jahaira Cuñachi Pinchupea">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">04 · Marco Teórico I</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Liderazgo Transformacional y Dimensión Emocional</h2>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Liderazgo Transformacional y Dimensión Emocional</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">Vásquez Laguna (2020) · Martínez Contreras (2014) · Leithwood (2009)</span>
         </div>
 
         <!-- 4 Tarjetas interactivas seleccionables -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
+        <div class="stagger-group grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
           <button type="button" onclick="selectDimension(0)" class="dim-card selected-card text-left bg-white border-2 border-slate-200 rounded-2xl p-4 focus:outline-none">
             <span class="text-[11px] font-bold text-emerald-600 uppercase">Dimensión 01</span>
             <h3 class="font-display text-base font-extrabold text-navy-900 mt-0.5">Influencia Docente</h3>
@@ -504,7 +728,7 @@
         </div>
 
         <!-- Panel dinámico de la dimensión seleccionada -->
-        <div class="bg-navy-900 text-white rounded-2xl p-5 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-3">
+        <div id="dimPanel" class="bg-navy-900 text-white rounded-2xl p-5 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-3">
           <div class="lg:col-span-7">
             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Aplicación en el Taller · Vásquez Laguna (2020) y Martínez Contreras (2014)</p>
             <h4 id="dimTitle" class="font-display text-xl font-bold mt-1 text-white">Influencia Docente</h4>
@@ -530,16 +754,16 @@
     <!-- SLIDE 6: 05 · MARCO TEÓRICO II                                      -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Marco Teórico II: Liderazgo Distribuido e Interculturalidad" data-speaker="Lesly Jahaira Cuñachi Pinchupea">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">05 · Marco Teórico II</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Liderazgo Distribuido, Solución de Problemas e Interculturalidad</h2>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Liderazgo Distribuido, Solución de Problemas e Interculturalidad</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">Leithwood et al. (2007) · Bandura · Identidad UNIFSLB</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-auto">
+        <div class="stagger-group grid grid-cols-1 lg:grid-cols-3 gap-5 my-auto">
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <span class="text-xs font-bold uppercase text-amber-600">Leithwood et al. (2007)</span>
@@ -587,19 +811,122 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 7: 06 · SOLUCIÓN TIC                                          -->
+    <!-- SLIDE 7: 06 · FUNDAMENTACIÓN EN LA I.E. (4 PILARES INTERACTIVOS)    -->
+    <!-- =================================================================== -->
+    <section class="slide bg-content-light" data-title="Fundamentación en la I.E. (4 Pilares)" data-speaker="Gildemister Julca Ramos / Equipo Ponente">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-6 pb-8 flex flex-col justify-between">
+        <!-- Cabecera -->
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">06 · Fundamentación en la I.E.</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-1.5">¿Por qué Implementar SIGI-AIP MAMM en la I.E.?</h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 hidden sm:inline">4 Pilares: Normativo, Empírico, Gobernanza y Sostenibilidad</span>
+        </div>
+
+        <!-- 4 Pestañas interactivas superiores -->
+        <div class="stagger-group grid grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+          <!-- Pilar 01 -->
+          <button type="button" onclick="selectPillar(0)" class="pillar-btn active-pillar text-left bg-white border-2 border-slate-200 rounded-2xl p-3.5 focus:outline-none">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="pillar-icon w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-navy-900 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+              </span>
+              <span class="pillar-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">5 Procesos PEI</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="pillar-dot hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <h3 class="pillar-title font-display text-sm font-extrabold text-navy-900 leading-tight">01 · Articulación PEI</h3>
+            </div>
+            <p class="pillar-sub text-[11px] text-slate-500 mt-0.5">MINEDU (2016) · Escala 0–1–2</p>
+          </button>
+
+          <!-- Pilar 02 -->
+          <button type="button" onclick="selectPillar(1)" class="pillar-btn text-left bg-white border-2 border-slate-200 rounded-2xl p-3.5 focus:outline-none">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="pillar-icon w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-navy-900 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+              </span>
+              <span class="pillar-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">r=0.480 · p=0.003</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="pillar-dot hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <h3 class="pillar-title font-display text-sm font-extrabold text-navy-900 leading-tight">02 · Evidencia Empírica</h3>
+            </div>
+            <p class="pillar-sub text-[11px] text-slate-500 mt-0.5">Ojeda Pandia (2022) · Desempeño</p>
+          </button>
+
+          <!-- Pilar 03 -->
+          <button type="button" onclick="selectPillar(2)" class="pillar-btn text-left bg-white border-2 border-slate-200 rounded-2xl p-3.5 focus:outline-none">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="pillar-icon w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-navy-900 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              </span>
+              <span class="pillar-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">3 Comisiones + RBAC</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="pillar-dot hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <h3 class="pillar-title font-display text-sm font-extrabold text-navy-900 leading-tight">03 · Gobernanza y Blindaje</h3>
+            </div>
+            <p class="pillar-sub text-[11px] text-slate-500 mt-0.5">FONDEP (2013) &amp; Hoyos Vallejo</p>
+          </button>
+
+          <!-- Pilar 04 -->
+          <button type="button" onclick="selectPillar(3)" class="pillar-btn text-left bg-white border-2 border-slate-200 rounded-2xl p-3.5 focus:outline-none">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="pillar-icon w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-navy-900 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </span>
+              <span class="pillar-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Costo S/ 0 · Offline</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="pillar-dot hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <h3 class="pillar-title font-display text-sm font-extrabold text-navy-900 leading-tight">04 · Equidad y Sostenibilidad</h3>
+            </div>
+            <p class="pillar-sub text-[11px] text-slate-500 mt-0.5">UNIFSLB &amp; Escuela Pública</p>
+          </button>
+        </div>
+
+        <!-- Escenario Interactivo Central -->
+        <div id="pillarStage" class="my-auto py-2"></div>
+
+        <!-- Controles internos de los 4 pilares -->
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-700 font-medium">
+            <strong class="text-navy-900">Sustento integral:</strong> 4 razones verificables que respaldan la adopción de <strong class="text-emerald-700">SIGI-AIP MAMM</strong> en la I.E.
+          </p>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="stepPillar(-1)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-navy-900 hover:text-white border border-slate-300 text-xs font-bold text-navy-900 transition">
+              ← Pilar anterior
+            </button>
+            <div id="pillarDots" class="flex items-center gap-1.5 px-1">
+              <button type="button" onclick="selectPillar(0)" aria-label="Pilar 1" class="pillar-dot-nav w-6 h-2.5 rounded-full bg-emerald-600 transition-all"></button>
+              <button type="button" onclick="selectPillar(1)" aria-label="Pilar 2" class="pillar-dot-nav w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></button>
+              <button type="button" onclick="selectPillar(2)" aria-label="Pilar 3" class="pillar-dot-nav w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></button>
+              <button type="button" onclick="selectPillar(3)" aria-label="Pilar 4" class="pillar-dot-nav w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></button>
+            </div>
+            <button type="button" onclick="stepPillar(1)" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              Siguiente pilar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 8: 07 · SOLUCIÓN TIC                                          -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="SIGI-AIP MAMM: Arquitectura y Estado Real" data-speaker="Gildemister Julca Ramos">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">06 · Solución TIC</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">SIGI-AIP MAMM: Arquitectura, Seguridad y Estado Real</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">07 · Solución TIC</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">SIGI-AIP MAMM: Arquitectura, Seguridad y Estado Real</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">React 18 · TypeScript · Tailwind · Firebase</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+        <div class="stagger-group grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
           <div class="lg:col-span-7 flex flex-col gap-4">
             <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
               <h3 class="font-display text-base font-extrabold text-navy-900 uppercase tracking-wide mb-3">Arquitectura Resiliente</h3>
@@ -614,7 +941,7 @@
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80">
                   <p class="font-bold text-navy-900">HTTPS + Cámara QR</p>
-                  <p class="text-slate-600 mt-1">Despliegue seguro que habilita el escaneo QR directo desde celulares docentes.</p>
+                  <p class="text-slate-600 mt-1">Despliegue seguro en <code class="text-emerald-700 font-bold">aip-mamm.web.app</code> para escaneo móvil.</p>
                 </div>
               </div>
             </div>
@@ -680,19 +1007,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 8: 07 · OPERACIÓN EN AULA                                     -->
+    <!-- SLIDE 9: 08 · OPERACIÓN EN AULA                                     -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Flujo Operativo QR y Reportes Oficiales" data-speaker="Gildemister Julca Ramos">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">07 · Operación en Aula</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Flujo Operativo QR, Verificación Física y Reportes Oficiales</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">08 · Operación en Aula</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Flujo Operativo QR, Verificación Física y Reportes Oficiales</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">4 Pasos Integrados</span>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
+        <div class="stagger-group grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
           <button type="button" onclick="selectFlowStep(0)" class="flow-step active-step text-left bg-white border-2 border-slate-200 rounded-2xl p-4 focus:outline-none">
             <div class="flex items-center justify-between mb-1.5">
               <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-navy-900 font-display font-extrabold text-xs flex items-center justify-center">1</span>
@@ -746,19 +1073,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 9: 08 · METODOLOGÍA                                           -->
+    <!-- SLIDE 10: 09 · METODOLOGÍA                                          -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Agenda del Taller Integrador (120 min)" data-speaker="Antony Tsakim Agkuash">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">08 · Metodología</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Agenda del Taller Integrador Presencial (120 min)</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">09 · Metodología</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Agenda del Taller Integrador Presencial (120 min)</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">14:00 a 16:00 · Aula de Innovación Pedagógica</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-auto">
+        <div class="stagger-group grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-auto">
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-2">
               <span class="font-mono text-xs font-extrabold text-white bg-navy-900 px-2.5 py-1 rounded-lg">14:00 – 14:10</span>
@@ -819,20 +1146,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 10: 09 · RIGOR METODOLÓGICO (CON BOTÓN DE EJEMPLO PRÁCTICO)   -->
+    <!-- SLIDE 11: 10 · RIGOR METODOLÓGICO (CON SIMULADOR MODAL)             -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Evaluación, Indicadores y Honestidad Científica" data-speaker="Antony Tsakim Agkuash">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">09 · Rigor Metodológico</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Evaluación, Indicadores y Honestidad Científica</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">10 · Rigor Metodológico</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Evaluación, Indicadores y Honestidad Científica</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">Validación en Campo Antes de Declarar Resultados</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
-          <!-- Columna izquierda: Honestidad científica + Fórmula con botón interactivo -->
+        <div class="stagger-group grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
           <div class="lg:col-span-7 flex flex-col justify-between gap-4">
             <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-5 shadow-sm">
               <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Principio de Honestidad Científica</p>
@@ -868,7 +1194,6 @@
             </div>
           </div>
 
-          <!-- Columna derecha: 5 Criterios Mínimos de Calidad -->
           <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <h3 class="font-display text-lg font-extrabold text-navy-900 mb-4">5 Criterios Mínimos de Calidad</h3>
@@ -907,20 +1232,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 11: 10 · PROYECCIÓN Y CIERRE                                  -->
+    <!-- SLIDE 12: 11 · PROYECCIÓN Y CIERRE                                  -->
     <!-- =================================================================== -->
     <section class="slide bg-content-light" data-title="Sostenibilidad, Proyección Híbrida y Conclusiones" data-speaker="Antony Tsakim Agkuash">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-4">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 pt-7 pb-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">10 · Proyección y Cierre</span>
-            <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Sostenibilidad, Proyección Híbrida y Conclusiones Clave</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">11 · Proyección y Cierre</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-2">Sostenibilidad, Proyección Híbrida y Conclusiones Clave</h2>
           </div>
           <span class="text-xs font-semibold text-slate-500">Soberanía Institucional de Datos</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
-          <!-- Soberanía y Proyección Híbrida -->
+        <div class="stagger-group grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
           <div class="lg:col-span-5 bg-navy-900 text-white rounded-3xl p-6 shadow-lg flex flex-col justify-between">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Soberanía y Proyección Híbrida</span>
@@ -949,7 +1273,6 @@
             </div>
           </div>
 
-          <!-- 3 Conclusiones Fundamentales -->
           <div class="lg:col-span-7 flex flex-col justify-between gap-3.5">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-4">
               <span class="w-10 h-10 rounded-2xl bg-navy-900 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0">01</span>
@@ -966,7 +1289,7 @@
               <div>
                 <h4 class="font-display text-base font-extrabold text-navy-900">Clima Emocional y Liderazgo Distribuido</h4>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Los aportes de Leithwood y Vásquez Laguna confirman que atender el clima emocional y distribuir roles con claridad es tan decisivo como el código QR.
+                  Los aportes de Leithwood, Vásquez Laguna y Ojeda Pandia confirman que atender el clima emocional y acompañar reflexivamente es tan decisivo como el código QR.
                 </p>
               </div>
             </div>
@@ -988,10 +1311,10 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 12: CIERRE Y REFERENCIAS BIBLIOGRÁFICAS (APA 7.ª ED.)         -->
+    <!-- SLIDE 13: REFERENCIAS BIBLIOGRÁFICAS (APA 7.ª ED.) Y CIERRE         -->
     <!-- =================================================================== -->
     <section class="slide bg-institutional bg-grid-dark text-white" data-title="Referencias y Cierre Institucional" data-speaker="Cierre Conjunto">
-      <div class="max-w-7xl w-full h-full mx-auto px-8 lg:px-12 py-7 flex flex-col justify-between">
+      <div class="max-w-7xl w-full h-full mx-auto px-6 sm:px-8 lg:px-12 py-7 flex flex-col justify-between">
         <!-- Encabezado con logos circulares 56px x 56px -->
         <header class="flex items-center justify-between border-b border-white/10 pb-4">
           <div class="flex items-center gap-3.5">
@@ -1000,7 +1323,7 @@
             </div>
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Referencias Bibliográficas (APA 7.ª edición)</p>
-              <h2 class="font-display text-2xl lg:text-3xl font-extrabold text-white">Respaldo Científico y Agradecimiento</h2>
+              <h2 class="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">Respaldo Científico y Agradecimiento</h2>
             </div>
           </div>
           <div class="logo-circle-badge w-14 h-14">
@@ -1008,29 +1331,48 @@
           </div>
         </header>
 
-        <!-- Referencias APA 7.ª ed. -->
-        <div class="bg-white/5 border border-white/10 rounded-3xl p-5 lg:p-6 my-auto">
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <li class="pl-5 -indent-5">
-              Leithwood, K. (2009). <em>¿Cómo liderar nuestras escuelas? Aportes desde la investigación</em>. Fundación Chile.
-            </li>
-            <li class="pl-5 -indent-5">
-              Leithwood, K., Mascall, B., Strauss, T., Sacks, R., Memon, N., &amp; Yashkina, A. (2007). Distributing leadership to make schools smarter: Taking the ego out of the system. <em>Leadership and Policy in Schools</em>, 6(1), 37–67.
-            </li>
-            <li class="pl-5 -indent-5">
-              Leithwood, K., &amp; Stager, M. (1989). Expertise in principals' problem solving. <em>Educational Administration Quarterly</em>, 25(2), 126–161.
-            </li>
-            <li class="pl-5 -indent-5">
-              Martínez Contreras, Y. A. (2014). El liderazgo transformacional en una institución educativa pública. <em>Educación</em>, 23(44), 7–28.
-            </li>
-            <li class="pl-5 -indent-5">
-              Vásquez Laguna, L. A. (2020). <em>El liderazgo transformacional en la gestión directiva de las instituciones educativas estatales del nivel secundaria</em> [Trabajo académico de segunda especialidad, Universidad Nacional de Tumbes].
-            </li>
-          </ul>
+        <!-- 10 Referencias APA 7.ª ed. en dos columnas equilibradas -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-5 my-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2 text-[11px] sm:text-xs text-slate-200 leading-relaxed">
+            <ul class="space-y-2">
+              <li class="pl-4 -indent-4">
+                Bono, J. E., &amp; Judge, T. A. (2004). Personality and transformational and transactional leadership: A meta-analysis. <em>Journal of Applied Psychology</em>, 89(5), 901–910.
+              </li>
+              <li class="pl-4 -indent-4">
+                D'Alessio, F. (2008). The influence of personality domains and working experience in Peruvian managers' leadership styles. <em>Journal of CENTRUM Cathedra</em>, 1(1), 13–33.
+              </li>
+              <li class="pl-4 -indent-4">
+                Fondo Nacional de Desarrollo de la Educación Peruana [FONDEP]. (2013). <em>Guía de gestión de proyectos de innovación pedagógica</em> (3.ª ed.). MINEDU.
+              </li>
+              <li class="pl-4 -indent-4">
+                Leithwood, K. (2009). <em>¿Cómo liderar nuestras escuelas? Aportes desde la investigación</em>. Fundación Chile.
+              </li>
+              <li class="pl-4 -indent-4">
+                Leithwood, K., Mascall, B., Strauss, T., Sacks, R., Memon, N., &amp; Yashkina, A. (2007). Distributing leadership to make schools smarter. <em>Leadership and Policy in Schools</em>, 6(1), 37–67.
+              </li>
+            </ul>
+            <ul class="space-y-2">
+              <li class="pl-4 -indent-4">
+                Leithwood, K., &amp; Stager, M. (1989). Expertise in principals' problem solving. <em>Educational Administration Quarterly</em>, 25(2), 126–161.
+              </li>
+              <li class="pl-4 -indent-4">
+                Martínez Contreras, Y. A. (2014). El liderazgo transformacional en una institución educativa pública. <em>Educación</em>, 23(44), 7–28.
+              </li>
+              <li class="pl-4 -indent-4">
+                Ministerio de Educación del Perú [MINEDU]. (2016). <em>Guía para formular e implementar el Proyecto Educativo Institucional (PEI)</em>. MINEDU.
+              </li>
+              <li class="pl-4 -indent-4">
+                Ojeda Pandia, E. N. (2022). <em>Monitoreo pedagógico y desempeño docente</em>. Editorial IDICAP PACÍFICO.
+              </li>
+              <li class="pl-4 -indent-4">
+                Vásquez Laguna, L. A. (2020). <em>El liderazgo transformacional en la gestión directiva de las II.EE. estatales del nivel secundaria</em> [Trabajo académico, Universidad Nacional de Tumbes].
+              </li>
+            </ul>
+          </div>
         </div>
 
         <!-- Cierre institucional y equipo -->
-        <footer class="border-t border-white/10 pt-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <footer class="border-t border-white/10 pt-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <div>
             <p class="font-display text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#FBBF24]">
               ¡Muchas gracias por su atención!
@@ -1058,8 +1400,7 @@
   <!-- MODAL INTERACTIVO: EJEMPLO PRÁCTICO Y SIMULADOR DE FÓRMULA          -->
   <!-- =================================================================== -->
   <div id="formulaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="formulaModalTitle">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 animate-fade-in">
-      <!-- Cabecera -->
+    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 pillar-stage-animate">
       <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
@@ -1079,9 +1420,7 @@
         </button>
       </div>
 
-      <!-- Cuerpo -->
       <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto custom-scroll">
-        <!-- Variables -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
             <p class="font-mono font-bold text-navy-900">T<sub>actual</sub> (Método Manual)</p>
@@ -1093,7 +1432,6 @@
           </div>
         </div>
 
-        <!-- Mini Simulador Interactivo -->
         <div class="bg-slate-100/80 border border-slate-200 rounded-2xl p-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex flex-wrap items-end gap-3">
@@ -1120,7 +1458,6 @@
           </div>
         </div>
 
-        <!-- 3 Pasos en vivo -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-800">Paso 1 · Resta (Ahorro)</span>
@@ -1141,7 +1478,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta de Resultado Semántico -->
         <div id="simResultBox" class="rounded-2xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-emerald-50 border-emerald-300 text-emerald-950">
           <div>
             <p id="simResultLabel" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Ahorro real de tiempo</p>
@@ -1150,7 +1486,6 @@
           <span id="simResultBadge" class="font-display text-3xl font-extrabold text-emerald-700 shrink-0">+80.0 %</span>
         </div>
 
-        <!-- Guía rápida de interpretación (3 chips) -->
         <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Positivo (+) = Más rápido</span>
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">Cero (0 %) = Igual</span>
@@ -1175,12 +1510,12 @@
   </aside>
 
   <!-- =================================================================== -->
-  <!-- VISTA GENERAL DE 12 DIAPOSITIVAS (TECLA G)                          -->
+  <!-- VISTA GENERAL DE 13 DIAPOSITIVAS (TECLA G)                          -->
   <!-- =================================================================== -->
   <div id="overviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 modal-backdrop p-6 overflow-y-auto">
     <div class="max-w-6xl mx-auto">
       <div class="flex items-center justify-between mb-5 text-white">
-        <h3 class="font-display text-xl font-extrabold">Vista General de Diapositivas (12)</h3>
+        <h3 class="font-display text-xl font-extrabold">Vista General de Diapositivas (13)</h3>
         <button type="button" onclick="toggleOverview()" class="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Cerrar (Esc)</button>
       </div>
       <div id="overviewGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
@@ -1188,83 +1523,69 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- BARRA DE NAVEGACIÓN FLOTANTE DISCRETA (ESQUINA INFERIOR DERECHA)    -->
+  <!-- BARRA DE NAVEGACIÓN RETRÁCTIL INTELIGENTE (AUTO-OCULTABLE + TECLA M)-->
   <!-- =================================================================== -->
-  <nav class="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/80 text-white border border-white/15 shadow-xl backdrop-blur-md">
-    <button type="button" onclick="prevSlide()" title="Anterior (←)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition">
+  <button
+    id="navCollapsedTab"
+    type="button"
+    onclick="expandNavMenu(true)"
+    onmouseenter="handleCollapsedHover()"
+    title="Expandir menú de navegación (M)"
+    aria-label="Expandir menú de navegación"
+    class="nav-retractable nav-hidden-right fixed bottom-3 right-0 z-40 rounded-l-full px-2.5 py-1.5 bg-slate-900/60 hover:bg-slate-900/95 backdrop-blur-md border border-r-0 border-white/15 text-white shadow-lg flex items-center gap-1.5 cursor-pointer"
+  >
+    <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    <span id="slideCounterCompact" class="font-mono text-[11px] font-bold text-slate-100 tracking-tight">01/13</span>
+  </button>
+
+  <nav
+    id="navExpandedBar"
+    onmouseenter="cancelNavAutoCollapse()"
+    onmouseleave="scheduleNavAutoCollapse(2500)"
+    aria-label="Controles de presentación"
+    class="nav-retractable nav-visible fixed bottom-3 right-3 z-40 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/90 text-white border border-white/15 shadow-2xl backdrop-blur-md"
+  >
+    <button type="button" onclick="prevSlide()" title="Anterior (←)" aria-label="Diapositiva anterior" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
     </button>
 
-    <span id="slideCounter" class="font-mono text-xs font-bold px-2 text-slate-200">01 / 12</span>
+    <span id="slideCounter" class="font-mono text-xs font-bold px-2 text-slate-200">01 / 13</span>
 
-    <button type="button" onclick="nextSlide()" title="Siguiente (→)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition">
+    <button type="button" onclick="nextSlide()" title="Siguiente (→)" aria-label="Siguiente diapositiva" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
     </button>
 
     <div class="w-px h-4 bg-white/20 mx-0.5"></div>
 
-    <button type="button" onclick="toggleNotes()" title="Notas del Expositor (N)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-amber-300 transition">
+    <button type="button" onclick="toggleNotes()" title="Notas del Expositor (N)" aria-label="Notas del expositor" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-amber-300 transition">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
     </button>
 
-    <button type="button" onclick="toggleOverview()" title="Vista General (G)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-emerald-300 transition">
+    <button type="button" onclick="toggleOverview()" title="Vista General (G)" aria-label="Vista general de diapositivas" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-emerald-300 transition">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
     </button>
 
-    <button type="button" onclick="toggleFullscreen()" title="Pantalla Completa (F)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-slate-200 transition">
+    <button type="button" onclick="toggleFullscreen()" title="Pantalla Completa (F)" aria-label="Pantalla completa" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-slate-200 transition">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+    </button>
+
+    <div class="w-px h-4 bg-white/20 mx-0.5"></div>
+
+    <button type="button" onclick="collapseNavMenu(true)" title="Retraer menú (M)" aria-label="Retraer menú de navegación" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+      </svg>
     </button>
   </nav>
 
+  <!-- =================================================================== -->
+  <!-- LÓGICA INTERACTIVA (JAVASCRIPT VANILLA)                             -->
+  <!-- =================================================================== -->
   <script>
     // =========================================================================
-    // 1. CONFIGURACIÓN DE PONENTES (FOTOS CIRCULARES 68x68 CON FALLBACK)
-    // =========================================================================
-    const PONENTES_CONFIG = [
-      {
-        nombre: 'Gildemister Julca Ramos',
-        rol: 'Arquitectura TIC y Demostración',
-        foto: 'https://i.ibb.co/NnTN7Q5k/Retrato-profesional-de-educaci-n-tecnol-gica.png',
-        iniciales: 'GJ'
-      },
-      {
-        nombre: 'Lesly Jahaira Cuñachi Pinchupea',
-        rol: 'Objetivos, Liderazgo e Interculturalidad',
-        foto: 'https://i.ibb.co/Txdjp8f2/Retrato-profesional-en-c-rculo.png',
-        iniciales: 'LC'
-      },
-      {
-        nombre: 'Antony Tsakim Agkuash',
-        rol: 'Metodología, Evaluación y Sostenibilidad',
-        foto: 'https://i.ibb.co/Xk4RjyD1/Retrato-profesional-en-traje-oscuro.png',
-        iniciales: 'AT'
-      }
-    ];
-
-    function renderSpeakers() {
-      const container = document.getElementById('coverSpeakersGrid');
-      if (!container) return;
-      container.innerHTML = PONENTES_CONFIG.map(p => `
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3.5">
-          <div class="relative w-[68px] h-[68px] rounded-full border-2 border-[#34D399] bg-navy-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
-            <img
-              src="${p.foto}"
-              alt="${p.nombre}"
-              class="w-full h-full object-cover object-top"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-lg text-emerald-300">${p.iniciales}</span>
-          </div>
-          <div class="min-w-0">
-            <p class="font-display text-sm font-bold text-white leading-snug">${p.nombre}</p>
-            <p class="text-[11px] text-emerald-300/90 font-medium mt-0.5 leading-snug">${p.rol}</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 2. DATOS INTERACTIVOS (SLIDE 5: DIMENSIONES | SLIDE 8: FLUJO QR)
+    // 1. SLIDE 5: DIMENSIONES DEL LIDERAZGO TRANSFORMACIONAL
     // =========================================================================
     const DIMENSIONES = [
       {
@@ -1293,11 +1614,294 @@
       const cards = document.querySelectorAll('.dim-card');
       cards.forEach((c, i) => c.classList.toggle('selected-card', i === index));
       const d = DIMENSIONES[index];
-      document.getElementById('dimTitle').textContent = d.titulo;
-      document.getElementById('dimApp').textContent = d.aplicacion;
-      document.getElementById('dimEvidence').textContent = d.evidencia;
+      if (!d) return;
+      const titleEl = document.getElementById('dimTitle');
+      const appEl = document.getElementById('dimApp');
+      const evEl = document.getElementById('dimEvidence');
+      if (titleEl) titleEl.textContent = d.titulo;
+      if (appEl) appEl.textContent = d.aplicacion;
+      if (evEl) evEl.textContent = d.evidencia;
     }
 
+    // =========================================================================
+    // 2. SLIDE 7: 4 PILARES INTERACTIVOS DE FUNDAMENTACIÓN EN LA I.E.
+    // =========================================================================
+    let currentPillar = 0;
+
+    const FUNDAMENTACION_PILARES = [
+      {
+        tag: 'Pilar 01 · Sustento Normativo (MINEDU, 2016)',
+        titulo: 'Articulación Directa con la Gestión por Procesos del PEI',
+        resumen: 'SIGI-AIP MAMM no es una herramienta informática aislada: responde directamente al marco oficial del Proyecto Educativo Institucional (PEI), conectando la gestión patrimonial con la mejora de los aprendizajes y la evaluación escolar bajo la escala oficial 0–1–2.',
+        claves: [
+          '<strong>5 procesos oficiales impactados:</strong> articula el proceso estratégico (PE03), tres procesos misionales (PO02, PO03, PO04) y el proceso de soporte patrimonial (PS03).',
+          '<strong>Alineación PEI → PCI → PAT:</strong> evita duplicar planes integrando las actividades TIC directamente en la planificación anual de la I.E.',
+          '<strong>Medición objetiva de madurez:</strong> permite pasar de procesos insuficientes a procesos fortaleza (76–100 %) con evidencias auditables.'
+        ],
+        visualHtml: `
+          <div class="bg-navy-900 text-white rounded-3xl p-5 shadow-lg h-full flex flex-col justify-between border border-white/10">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Mapa de Procesos PEI Impactados</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-amber-300 font-bold">Escala 0 · 1 · 2</span>
+              </div>
+              <div class="space-y-2">
+                <div class="metric-pop bg-white/10 border border-emerald-400/30 rounded-xl px-3 py-2 flex items-center gap-2.5" style="animation-delay:0.05s;">
+                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-500 text-navy-950 shrink-0">PE03</span>
+                  <span class="text-xs text-slate-100"><strong>Estratégico:</strong> Evaluar la gestión escolar y rendir cuentas.</span>
+                </div>
+                <div class="metric-pop bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center gap-2.5" style="animation-delay:0.11s;">
+                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-400 text-navy-950 shrink-0">PO02</span>
+                  <span class="text-xs text-slate-100"><strong>Misional:</strong> Preparar condiciones para los aprendizajes.</span>
+                </div>
+                <div class="metric-pop bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center gap-2.5" style="animation-delay:0.17s;">
+                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-400 text-navy-950 shrink-0">PO03</span>
+                  <span class="text-xs text-slate-100"><strong>Misional:</strong> Fortalecer desempeño docente y acompañamiento.</span>
+                </div>
+                <div class="metric-pop bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center gap-2.5" style="animation-delay:0.23s;">
+                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-400 text-navy-950 shrink-0">PO04</span>
+                  <span class="text-xs text-slate-100"><strong>Misional:</strong> Gestionar los aprendizajes con recursos TIC.</span>
+                </div>
+                <div class="metric-pop bg-white/10 border border-amber-400/30 rounded-xl px-3 py-2 flex items-center gap-2.5" style="animation-delay:0.29s;">
+                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-amber-400 text-navy-950 shrink-0">PS03</span>
+                  <span class="text-xs text-slate-100"><strong>Soporte:</strong> Administrar bienes, baja lógica y preservación.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10">
+              <div class="flex items-center justify-between text-[10px] font-bold text-slate-300 mb-1.5">
+                <span>Progresión de Madurez PEI (Meta)</span>
+                <span class="text-emerald-300">Fortaleza (76–100 %)</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-white/10 overflow-hidden p-0.5">
+                <div class="anim-bar-fill h-full rounded-full bg-gradient-to-r from-red-400 via-amber-400 to-emerald-400" style="--target-w: 88%;"></div>
+              </div>
+              <div class="grid grid-cols-4 text-[9px] text-slate-400 mt-1 text-center font-semibold">
+                <span>Debilidad<br/>0–25%</span>
+                <span>Insuficiente<br/>26–50%</span>
+                <span>En Desarrollo<br/>51–75%</span>
+                <span class="text-emerald-300">Fortaleza<br/>76–100%</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: 'Pilar 02 · Sustento Empírico (Ojeda Pandia, 2022)',
+        titulo: 'Monitoreo Pedagógico Reflexivo y Mejora del Desempeño Docente',
+        resumen: 'La investigación empírica demuestra que el monitoreo pedagógico sistemático y reflexivo —no punitivo ni formalista— eleva significativamente el desempeño docente (MBDD Dominios 1 y 2). SIGI-AIP aporta métricas reales de uso TIC por área y docente para focalizar ese acompañamiento.',
+        claves: [
+          '<strong>Correlación comprobada:</strong> relación directa moderada y estadísticamente significativa entre monitoreo pedagógico y desempeño docente (<em>r = 0.480; p = 0.003 &lt; 0.05</em>).',
+          '<strong>Impacto cuantificado:</strong> el monitoreo reflexivo explica el <strong>23.04 %</strong> de la variabilidad en el desempeño docente (<em>R² = 0.2304</em>).',
+          '<strong>Gestión pedagógica con datos:</strong> el Dashboard de préstamos detecta áreas o docentes sin uso reciente (30/60 días) para activar círculos de aprendizaje.'
+        ],
+        visualHtml: `
+          <div class="bg-navy-900 text-white rounded-3xl p-5 shadow-lg h-full flex flex-col justify-between border border-white/10">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Evidencia Estadística (Ojeda Pandia, 2022)</span>
+              <span class="text-[10px] font-bold text-slate-300">IC 95 %</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-2.5">
+              <div class="bg-white/10 border border-white/10 rounded-2xl p-3 flex flex-col items-center justify-between">
+                <p class="font-mono text-base font-extrabold text-emerald-300">r = 0.480</p>
+                <p class="text-[10px] text-slate-300 mb-1">Correlación Directa Moderada</p>
+                <svg viewBox="0 0 120 74" class="w-full h-16 overflow-visible">
+                  <line x1="14" y1="62" x2="112" y2="62" stroke="#64748B" stroke-width="1.5" />
+                  <line x1="14" y1="62" x2="14" y2="8" stroke="#64748B" stroke-width="1.5" />
+                  <circle cx="24" cy="54" r="2.6" fill="#94A3B8" />
+                  <circle cx="34" cy="46" r="2.6" fill="#94A3B8" />
+                  <circle cx="44" cy="50" r="2.6" fill="#94A3B8" />
+                  <circle cx="56" cy="39" r="2.6" fill="#CBD5E1" />
+                  <circle cx="68" cy="34" r="2.6" fill="#CBD5E1" />
+                  <circle cx="80" cy="28" r="2.6" fill="#34D399" />
+                  <circle cx="92" cy="21" r="2.6" fill="#34D399" />
+                  <circle cx="104" cy="16" r="2.6" fill="#FBBF24" />
+                  <line x1="20" y1="56" x2="108" y2="14" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" class="svg-draw-line" />
+                </svg>
+                <p class="text-[9px] text-slate-300 text-center">A mejor monitoreo, mejor desempeño</p>
+              </div>
+
+              <div class="bg-white/10 border border-white/10 rounded-2xl p-3 flex flex-col items-center justify-between">
+                <p class="font-mono text-base font-extrabold text-amber-300">R² = 23.04 %</p>
+                <p class="text-[10px] text-slate-300 mb-1">Impacto Explicado</p>
+                <div class="relative w-16 h-16 flex items-center justify-center">
+                  <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="11" />
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round" class="svg-donut-ring" />
+                  </svg>
+                  <span class="absolute font-mono text-[11px] font-extrabold text-white">23.04%</span>
+                </div>
+                <p class="text-[9px] text-slate-300 text-center">Explicado por monitoreo reflexivo</p>
+              </div>
+            </div>
+
+            <div class="bg-white/10 border border-emerald-400/30 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-white">Significancia Estadística</span>
+                <span class="font-mono font-extrabold text-emerald-300">99.7 % seguridad</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div class="anim-bar-fill h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300" style="--target-w: 99.7%;"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">
+                  p = 0.003 &lt; 0.05 ✓ Válido
+                </span>
+                <span class="text-[10px] text-slate-300">Resultado real, no producto del azar</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: 'Pilar 03 · Gobernanza y Blindaje (FONDEP, 2013 & Hoyos Vallejo)',
+        titulo: 'Liderazgo Distribuido en 3 Comisiones y Control Patrimonial Inmutable',
+        resumen: 'Integra el enfoque «Gestionar para Aprender» del FONDEP y la superioridad del liderazgo transformacional efectivo (Hoyos Vallejo; Bono & Judge, 2004): evita la dependencia de una sola persona mediante 3 comisiones operativas y 4 escudos digitales de seguridad patrimonial.',
+        claves: [
+          '<strong>Estructura de 3 comisiones (FONDEP):</strong> Coordinación General; Monitoreo, Evaluación y Sistematización; y Participación y Rendición de Cuentas.',
+          '<strong>Liderazgo efectivo con evidencia:</strong> supera el control burocrático pasivo mediante metas medibles y 3 sesiones anuales de rendición social de cuentas.',
+          '<strong>Blindaje patrimonial técnico:</strong> cero duplicados en códigos/series, baja lógica obligatoria (soft-delete), permisos RBAC y actas transparentes en 5 estados.'
+        ],
+        visualHtml: `
+          <div class="bg-navy-900 text-white rounded-3xl p-5 shadow-lg h-full flex flex-col justify-between border border-white/10">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">3 Comisiones Operativas (Modelo FONDEP)</span>
+              <div class="space-y-2 mt-2.5">
+                <div class="metric-pop bg-white/10 border-l-4 border-sky-400 rounded-r-xl px-3 py-2" style="animation-delay:0.06s;">
+                  <p class="text-xs font-extrabold text-white">1. Coordinación General</p>
+                  <p class="text-[11px] text-slate-300">Dirección + Subdirección + AIP · Articula PEI/PAT y RD.</p>
+                </div>
+                <div class="metric-pop bg-white/10 border-l-4 border-emerald-400 rounded-r-xl px-3 py-2" style="animation-delay:0.14s;">
+                  <p class="text-xs font-extrabold text-white">2. Monitoreo, Evaluación y Sistematización</p>
+                  <p class="text-[11px] text-slate-300">Línea de Base, fichas MBDD y auditoría física QR.</p>
+                </div>
+                <div class="metric-pop bg-white/10 border-l-4 border-amber-400 rounded-r-xl px-3 py-2" style="animation-delay:0.22s;">
+                  <p class="text-xs font-extrabold text-white">3. Participación y Rendición de Cuentas</p>
+                  <p class="text-[11px] text-slate-300">Clima emocional, inclusión y 3 rendiciones públicas.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-white/10">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-2">4 Escudos de Control en SIGI-AIP MAMM</p>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="metric-pop bg-emerald-500/15 border border-emerald-400/30 rounded-xl px-2.5 py-2 font-bold text-emerald-200 text-center" style="animation-delay:0.26s;">0 Duplicados</div>
+                <div class="metric-pop bg-emerald-500/15 border border-emerald-400/30 rounded-xl px-2.5 py-2 font-bold text-emerald-200 text-center" style="animation-delay:0.32s;">Soft-Delete</div>
+                <div class="metric-pop bg-amber-500/15 border border-amber-400/30 rounded-xl px-2.5 py-2 font-bold text-amber-200 text-center" style="animation-delay:0.38s;">Roles RBAC</div>
+                <div class="metric-pop bg-amber-500/15 border border-amber-400/30 rounded-xl px-2.5 py-2 font-bold text-amber-200 text-center" style="animation-delay:0.44s;">Actas en 5 Estados</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: 'Pilar 04 · Equidad y Sostenibilidad (UNIFSLB & Escuela Pública)',
+        titulo: 'Pertinencia Intercultural en Bagua y Viabilidad a Costo Cero',
+        resumen: 'Diseñado específicamente para la realidad de la educación pública en Amazonas: promueve acceso equitativo e intercultural a las 80 laptops operativas y asegura continuidad tecnológica y financiera sin licencias ni dependencias externas.',
+        claves: [
+          '<strong>Equidad intercultural verificable:</strong> garantiza que todos los estudiantes de Bagua accedan a tecnología operativa sin brechas entre áreas o secciones.',
+          '<strong>Viabilidad financiera y técnica:</strong> costo S/ 0 en Plan Spark (Firebase) y persistencia offline para continuar trabajando ante cortes de internet escolar.',
+          '<strong>Soberanía e institucionalización:</strong> migración limpia a cuenta del AIP (Opción B), respaldo local en HP ProLiant ML110 G7 e inserción oficial en PEI · PCI · PAT.'
+        ],
+        visualHtml: `
+          <div class="bg-navy-900 text-white rounded-3xl p-5 shadow-lg h-full flex flex-col justify-between border border-white/10">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Sostenibilidad Comprobable</span>
+              <span class="text-[10px] font-bold text-amber-300">Bagua · 2026</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="metric-pop bg-white/10 border border-emerald-400/30 rounded-2xl p-3.5 flex flex-col justify-between" style="animation-delay:0.06s;">
+                <p class="font-display text-2xl font-extrabold text-emerald-300">S/ 0</p>
+                <p class="text-xs font-bold text-white mt-1">Plan Spark Firebase</p>
+                <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Infraestructura cloud HTTPS gratuita sin pagos mensuales.</p>
+              </div>
+
+              <div class="metric-pop bg-white/10 border border-sky-400/30 rounded-2xl p-3.5 flex flex-col justify-between" style="animation-delay:0.14s;">
+                <p class="font-display text-2xl font-extrabold text-sky-300">100%</p>
+                <p class="text-xs font-bold text-white mt-1">Modo Offline</p>
+                <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Persistencia Firestore y autoguardado local ante cortes de red.</p>
+              </div>
+
+              <div class="metric-pop bg-white/10 border border-amber-400/30 rounded-2xl p-3.5 flex flex-col justify-between" style="animation-delay:0.22s;">
+                <p class="font-display text-base sm:text-lg font-extrabold text-amber-300">Opción B + HP</p>
+                <p class="text-xs font-bold text-white mt-1">Respaldo Local</p>
+                <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Migración a cuenta AIP y respaldo en HP ProLiant ML110 G7.</p>
+              </div>
+
+              <div class="metric-pop bg-white/10 border border-white/15 rounded-2xl p-3.5 flex flex-col justify-between" style="animation-delay:0.30s;">
+                <p class="font-display text-base sm:text-lg font-extrabold text-emerald-300">PEI · PCI · PAT</p>
+                <p class="text-xs font-bold text-white mt-1">Institucionalización</p>
+                <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Integración formal en los documentos de gestión escolar.</p>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-center">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Despliegue HTTPS activo: <span class="font-mono text-amber-300 font-bold">https://aip-mamm.web.app</span>
+              </span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function selectPillar(index) {
+      currentPillar = (index + FUNDAMENTACION_PILARES.length) % FUNDAMENTACION_PILARES.length;
+
+      const btns = document.querySelectorAll('.pillar-btn');
+      btns.forEach((b, i) => b.classList.toggle('active-pillar', i === currentPillar));
+
+      const dots = document.querySelectorAll('.pillar-dot-nav');
+      dots.forEach((d, i) => {
+        if (i === currentPillar) {
+          d.className = 'pillar-dot-nav w-6 h-2.5 rounded-full bg-emerald-600 transition-all';
+        } else {
+          d.className = 'pillar-dot-nav w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+        }
+      });
+
+      const p = FUNDAMENTACION_PILARES[currentPillar];
+      const stage = document.getElementById('pillarStage');
+      if (!stage || !p) return;
+
+      stage.innerHTML = `
+        <div class="pillar-stage-animate grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">${p.tag}</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-2.5 leading-snug">${p.titulo}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${p.resumen}</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-navy-800 mb-2">Claves Específicas para la I.E. MAMM</p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                ${p.claves.map(c => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                    <span class="leading-snug">${c}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            ${p.visualHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function stepPillar(delta) {
+      selectPillar(currentPillar + delta);
+    }
+
+    // =========================================================================
+    // 3. SLIDE 9: FLUJO OPERATIVO QR EN 4 PASOS
+    // =========================================================================
     const FLOW_STEPS = [
       {
         badge: 'Paso 01 · Identificación Visual',
@@ -1329,8 +1933,10 @@
       const btns = document.querySelectorAll('.flow-step');
       btns.forEach((b, i) => b.classList.toggle('active-step', i === index));
       const f = FLOW_STEPS[index];
-      document.getElementById('flowDetailPanel').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+      const panel = document.getElementById('flowDetailPanel');
+      if (!f || !panel) return;
+      panel.innerHTML = `
+        <div class="pillar-stage-animate grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div class="lg:col-span-7">
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">${f.badge}</span>
             <h4 class="font-display text-xl font-extrabold text-navy-900 mt-1">${f.titulo}</h4>
@@ -1347,40 +1953,119 @@
     }
 
     // =========================================================================
-    // 3. NOTAS DEL EXPOSITOR (12 DIAPOSITIVAS SINCRONIZADAS)
+    // 4. NOTAS DEL EXPOSITOR SINCRONIZADAS (13 DIAPOSITIVAS)
     // =========================================================================
     const SPEAKER_NOTES = [
-      'Saludo formal a autoridades de la UNIFSLB, al Mg. Marcos Alberto Vásquez Vásquez y compañeros. Presentar al equipo (Gildemister, Lesly Jahaira y Antony) y plantear la tesis: modernizar el AIP no es solo software, es liderar a las personas.',
-      'Presentar el escenario de la I.E.E. Manuel Antonio Mesones Muro (~200 equipos estimados y 80 laptops Lenovo V15 G3 IAP validadas). Subrayar la postura ética: no juzgamos el uso de Excel como miedo al cambio; escuchamos para construir acuerdos.',
-      'Enumerar los 3 objetivos claves con pausas claras: 1) Sensibilización y Diagnóstico Participativo, 2) Demostración Tecnológica TIC con SIGI-AIP MAMM, y 3) Corresponsabilidad (Comité de Liderazgo TIC) con Evidencia Verificable.',
-      'Reforzar la esencia del liderazgo transformacional más allá del cargo: Conciencia + Responsabilidad (Branden), Congruencia e Integridad, Cuidar e Inspirar (Sinek) y Cambio de Dentro hacia Afuera (Covey), aterrizándolo al AIP.',
-      'Hacer clic en las tarjetas interactivas de Vásquez Laguna (2020) —Influencia, Motivación, Estimulación y Atención— y vincularlo con Martínez Contreras (2014) y la dimensión emocional de Leithwood (2009).',
-      'Explicar que el liderazgo distribuido debe ser deliberado y coordinado (Leithwood et al., 2007), integrarlo con solución experta de problemas (Leithwood & Stager, 1989), autoeficacia (Bandura) y la equidad intercultural UNIFSLB.',
-      'Traducir la arquitectura a beneficios escolares: persistencia offline ante cortes de red, HTTPS para cámara QR, seguridad RBAC (ADMIN vs DIRECCIÓN), soft-delete, auditoría inmutable y flota real de 80 laptops con Lotes Verde y Naranja.',
-      'Recorrer con clics los 4 pasos del flujo operativo: Etiquetado QR, Préstamo ágil (<15 s), Verificación Física QR (audio + 5 estados) y Reportes Oficiales Anexo 01 en Excel/PDF.',
-      'Explicar los 6 bloques del taller presencial de 120 minutos en el AIP, destacando que "El espejo emocional" es un espacio seguro de escucha y no un diagnóstico psicológico.',
-      'Resaltar la honestidad científica: el 90 % es una hipótesis a medir. HACER CLIC en "Ver ejemplo práctico" para proyectar el simulador. Frase de 15 s: "Esta fórmula mide el porcentaje real de tiempo que ahorramos. Tomamos el tiempo del método manual, le restamos lo que demora SIGI-AIP con los mismos equipos, dividimos esa diferencia entre el tiempo manual original y multiplicamos por cien."',
-      'Destacar la soberanía de datos (Plan Spark gratuito, Migración Opción B, Backup JSON, respaldo en servidor escolar HP ProLiant ML110 G7) y cerrar con las 3 conclusiones clave.',
-      'Cierre conjunto: Antony menciona las referencias APA 7.ª ed., Lesly agradece a la UNIFSLB y al colegio, y Gildemister abre la ronda de preguntas.'
+      'Diapositiva 1: Saludo formal a autoridades de la UNIFSLB, al Mg. Marcos Alberto Vásquez Vásquez y compañeros. Presentar al equipo (Gildemister, Lesly Jahaira y Antony) y plantear la tesis: modernizar el AIP no es solo software, es liderar a las personas.',
+      'Diapositiva 2: Presentar el escenario de la I.E.E. Manuel Antonio Mesones Muro (~200 equipos estimados y 80 laptops Lenovo V15 G3 IAP validadas). Subrayar la postura ética: no juzgamos el uso de Excel como miedo al cambio; escuchamos para construir acuerdos.',
+      'Diapositiva 3: Enumerar los 3 objetivos claves con pausas claras: 1) Sensibilización y Diagnóstico Participativo, 2) Demostración Tecnológica TIC con SIGI-AIP MAMM, y 3) Corresponsabilidad (Comité de Liderazgo TIC) con Evidencia Verificable.',
+      'Diapositiva 4: Reforzar la esencia del liderazgo transformacional más allá del cargo: Conciencia + Responsabilidad (Branden), Congruencia e Integridad, Cuidar e Inspirar (Sinek) y Cambio de Dentro hacia Afuera (Covey), aterrizándolo al AIP.',
+      'Diapositiva 5: Hacer clic en las 4 tarjetas interactivas de Vásquez Laguna (2020) —Influencia, Motivación, Estimulación y Atención— y vincularlo con Martínez Contreras (2014) y la dimensión emocional de Leithwood (2009).',
+      'Diapositiva 6: Explicar que el liderazgo distribuido debe ser deliberado y coordinado (Leithwood et al., 2007), integrarlo con solución experta de problemas (Leithwood & Stager, 1989), autoeficacia (Bandura) y la equidad intercultural UNIFSLB.',
+      'Diapositiva 7 (FUNDAMENTACIÓN EN LA I.E.): Recorrer los 4 pilares clicables que justifican el uso de SIGI-AIP MAMM: 1) Articulación con 5 procesos del PEI (MINEDU, 2016) y escala 0–1–2; 2) Evidencia empírica de Ojeda Pandia (2022: r=0.480, R²=23.04%, p=0.003); 3) Gobernanza en 3 comisiones FONDEP + 4 escudos RBAC; 4) Equidad intercultural y costo S/ 0 con modo offline y despliegue activo en aip-mamm.web.app.',
+      'Diapositiva 8: Traducir la arquitectura a beneficios escolares: persistencia offline ante cortes de red, HTTPS activo en aip-mamm.web.app para cámara QR, seguridad RBAC (ADMIN vs DIRECCIÓN), soft-delete, auditoría inmutable y flota real de 80 laptops con Lotes Verde y Naranja.',
+      'Diapositiva 9: Recorrer con clics los 4 pasos del flujo operativo: Etiquetado QR, Préstamo ágil (<15 s), Verificación Física QR (audio + 5 estados) y Reportes Oficiales Anexo 01 en Excel/PDF.',
+      'Diapositiva 10: Explicar los 6 bloques del taller presencial de 120 minutos en el AIP, destacando que "El espejo emocional" es un espacio seguro de escucha y no un diagnóstico psicológico.',
+      'Diapositiva 11: Resaltar la honestidad científica: el 90 % es una hipótesis a medir. HACER CLIC en "Ver ejemplo práctico" para proyectar el simulador en vivo (10 min vs 2 min = 80.0 % de reducción) y explicar paso a paso cómo se calcula.',
+      'Diapositiva 12: Destacar la soberanía de datos (Plan Spark gratuito, Migración Opción B, Backup JSON, respaldo en servidor escolar HP ProLiant ML110 G7) y cerrar con las 3 conclusiones clave.',
+      'Diapositiva 13: Cierre conjunto. Antony menciona las 10 referencias verificadas en APA 7.ª ed., Lesly agradece a la UNIFSLB y al colegio, y Gildemister abre la ronda de preguntas.'
     ];
 
     // =========================================================================
-    // 4. NAVEGACIÓN DE DIAPOSITIVAS, NOTAS, VISTA GENERAL Y MODAL FÓRMULA
+    // 5. NAVEGACIÓN DE DIAPOSITIVAS, MENÚ RETRÁCTIL, NOTAS Y VISTA GENERAL
     // =========================================================================
     const slides = Array.from(document.querySelectorAll('.slide'));
     let currentSlide = 0;
+
+    let isNavExpanded = true;
+    let navCollapseTimer = null;
+    let navHoverCooldownUntil = 0;
+
+    function cancelNavAutoCollapse() {
+      if (navCollapseTimer) {
+        clearTimeout(navCollapseTimer);
+        navCollapseTimer = null;
+      }
+    }
+
+    function scheduleNavAutoCollapse(delayMs = 2500) {
+      cancelNavAutoCollapse();
+      navCollapseTimer = setTimeout(() => {
+        collapseNavMenu(false);
+      }, delayMs);
+    }
+
+    function expandNavMenu(autoHideAfter = false) {
+      cancelNavAutoCollapse();
+      isNavExpanded = true;
+      const collapsed = document.getElementById('navCollapsedTab');
+      const expanded = document.getElementById('navExpandedBar');
+      if (collapsed) {
+        collapsed.classList.remove('nav-visible');
+        collapsed.classList.add('nav-hidden-right');
+      }
+      if (expanded) {
+        expanded.classList.remove('nav-hidden-right');
+        expanded.classList.add('nav-visible');
+      }
+      if (autoHideAfter) {
+        scheduleNavAutoCollapse(3000);
+      }
+    }
+
+    function collapseNavMenu(withCooldown = false) {
+      cancelNavAutoCollapse();
+      isNavExpanded = false;
+      if (withCooldown) {
+        navHoverCooldownUntil = Date.now() + 400;
+      }
+      const collapsed = document.getElementById('navCollapsedTab');
+      const expanded = document.getElementById('navExpandedBar');
+      if (expanded) {
+        expanded.classList.remove('nav-visible');
+        expanded.classList.add('nav-hidden-right');
+      }
+      if (collapsed) {
+        collapsed.classList.remove('nav-hidden-right');
+        collapsed.classList.add('nav-visible');
+      }
+    }
+
+    function handleCollapsedHover() {
+      if (Date.now() < navHoverCooldownUntil) return;
+      expandNavMenu(false);
+    }
+
+    function toggleNavMenu() {
+      if (isNavExpanded) {
+        collapseNavMenu(true);
+      } else {
+        expandNavMenu(true);
+      }
+    }
 
     function updateSlideView() {
       slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
       const num = String(currentSlide + 1).padStart(2, '0');
       const total = String(slides.length).padStart(2, '0');
-      document.getElementById('slideCounter').textContent = `${num} / ${total}`;
-      document.getElementById('progressBar').style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
 
-      // Actualizar notas del expositor
+      const counterEl = document.getElementById('slideCounter');
+      const compactCounter = document.getElementById('slideCounterCompact');
+      const progressBar = document.getElementById('progressBar');
+      if (counterEl) counterEl.textContent = `${num} / ${total}`;
+      if (compactCounter) compactCounter.textContent = `${num}/${total}`;
+      if (progressBar) progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
       const activeSlide = slides[currentSlide];
-      document.getElementById('notesSpeaker').textContent = `Ponente: ${activeSlide.dataset.speaker || ''}`;
-      document.getElementById('notesContent').textContent = SPEAKER_NOTES[currentSlide] || '';
+      const notesSpeaker = document.getElementById('notesSpeaker');
+      const notesContent = document.getElementById('notesContent');
+      if (notesSpeaker && activeSlide) notesSpeaker.textContent = `Ponente: ${activeSlide.dataset.speaker || ''}`;
+      if (notesContent) notesContent.textContent = SPEAKER_NOTES[currentSlide] || '';
+
+      // Re-disparar animaciones SVG y barras al ingresar a la Diapositiva 7 (índice 6)
+      if (currentSlide === 6) {
+        selectPillar(currentPillar);
+      }
     }
 
     function nextSlide() {
@@ -1405,46 +2090,57 @@
     }
 
     function toggleNotes() {
-      document.getElementById('notesPanel').classList.toggle('hidden');
+      const panel = document.getElementById('notesPanel');
+      if (panel) panel.classList.toggle('hidden');
     }
 
     function isOverviewOpen() {
-      return !document.getElementById('overviewModal').classList.contains('hidden');
+      const modal = document.getElementById('overviewModal');
+      return modal ? !modal.classList.contains('hidden') : false;
     }
 
     function toggleOverview() {
       const modal = document.getElementById('overviewModal');
+      if (!modal) return;
       const willOpen = modal.classList.contains('hidden');
       if (willOpen) {
         const grid = document.getElementById('overviewGrid');
-        grid.innerHTML = slides.map((s, idx) => `
-          <button type="button" onclick="goToSlide(${idx}); toggleOverview();" class="text-left p-4 rounded-2xl border transition ${idx === currentSlide ? 'bg-emerald-500/20 border-emerald-400 text-white' : 'bg-white/10 border-white/15 text-slate-200 hover:bg-white/15'}">
-            <span class="font-mono text-xs font-bold text-amber-300">${String(idx + 1).padStart(2, '0')} / ${slides.length}</span>
-            <p class="font-display text-sm font-bold mt-1 leading-snug">${s.dataset.title || ''}</p>
-            <p class="text-[11px] text-slate-300 mt-1">${s.dataset.speaker || ''}</p>
-          </button>
-        `).join('');
+        if (grid) {
+          grid.innerHTML = slides.map((s, idx) => `
+            <button type="button" onclick="goToSlide(${idx}); toggleOverview();" class="text-left p-4 rounded-2xl border transition ${idx === currentSlide ? 'bg-emerald-500/20 border-emerald-400 text-white' : 'bg-white/10 border-white/15 text-slate-200 hover:bg-white/15'}">
+              <span class="font-mono text-xs font-bold text-amber-300">${String(idx + 1).padStart(2, '0')} / ${slides.length}</span>
+              <p class="font-display text-sm font-bold mt-1 leading-snug">${s.dataset.title || ''}</p>
+              <p class="text-[11px] text-slate-300 mt-1">${s.dataset.speaker || ''}</p>
+            </button>
+          `).join('');
+        }
       }
       modal.classList.toggle('hidden');
     }
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        // Silencioso en entornos sin soporte de pantalla completa
       }
     }
 
     // =========================================================================
-    // 5. MODAL INTERACTIVO DE LA FÓRMULA + SIMULADOR EN VIVO
+    // 6. MODAL INTERACTIVO DE FÓRMULA + SIMULADOR EN VIVO
     // =========================================================================
     function isFormulaModalOpen() {
-      return !document.getElementById('formulaModal').classList.contains('hidden');
+      const modal = document.getElementById('formulaModal');
+      return modal ? !modal.classList.contains('hidden') : false;
     }
 
     function openFormulaModal() {
       const modal = document.getElementById('formulaModal');
+      if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       updateFormulaSimulation();
@@ -1452,31 +2148,43 @@
 
     function closeFormulaModal() {
       const modal = document.getElementById('formulaModal');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
     function resetFormulaSimulation() {
-      document.getElementById('inputTActual').value = '10';
-      document.getElementById('inputTSigi').value = '2';
-      document.getElementById('selectUnidad').value = 'min';
+      const inpActual = document.getElementById('inputTActual');
+      const inpSigi = document.getElementById('inputTSigi');
+      const selUnidad = document.getElementById('selectUnidad');
+      if (inpActual) inpActual.value = '10';
+      if (inpSigi) inpSigi.value = '2';
+      if (selUnidad) selUnidad.value = 'min';
       updateFormulaSimulation();
     }
 
     function updateFormulaSimulation() {
-      const tActualRaw = parseFloat(document.getElementById('inputTActual').value);
-      const tSigiRaw = parseFloat(document.getElementById('inputTSigi').value);
-      const unidad = document.getElementById('selectUnidad').value;
-
+      const inpActual = document.getElementById('inputTActual');
+      const inpSigi = document.getElementById('inputTSigi');
+      const selUnidad = document.getElementById('selectUnidad');
       const box = document.getElementById('simResultBox');
       const label = document.getElementById('simResultLabel');
       const desc = document.getElementById('simResultDesc');
       const badge = document.getElementById('simResultBadge');
+      const step1 = document.getElementById('simStep1Math');
+      const step2 = document.getElementById('simStep2Math');
+      const step3 = document.getElementById('simStep3Math');
+
+      if (!inpActual || !inpSigi || !selUnidad || !box || !label || !desc || !badge) return;
+
+      const tActualRaw = parseFloat(inpActual.value);
+      const tSigiRaw = parseFloat(inpSigi.value);
+      const unidad = selUnidad.value;
 
       if (isNaN(tActualRaw) || tActualRaw <= 0 || isNaN(tSigiRaw) || tSigiRaw < 0) {
-        document.getElementById('simStep1Math').textContent = 'Ingresa valores válidos';
-        document.getElementById('simStep2Math').textContent = 'T_actual debe ser > 0';
-        document.getElementById('simStep3Math').textContent = '—';
+        if (step1) step1.textContent = 'Ingresa valores válidos';
+        if (step2) step2.textContent = 'T_actual debe ser > 0';
+        if (step3) step3.textContent = '—';
         box.className = 'rounded-2xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-100 border-slate-300 text-slate-800';
         label.className = 'text-xs font-extrabold uppercase tracking-wider text-slate-600';
         label.textContent = 'Esperando datos válidos';
@@ -1489,11 +2197,11 @@
       const diff = tActualRaw - tSigiRaw;
       const ratio = diff / tActualRaw;
       const pct = ratio * 100;
+      const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-      const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
-      document.getElementById('simStep1Math').textContent = `${fmt(tActualRaw)} − ${fmt(tSigiRaw)} = ${fmt(diff)} ${unidad}`;
-      document.getElementById('simStep2Math').textContent = `${fmt(diff)} / ${fmt(tActualRaw)} = ${ratio.toFixed(2)}`;
-      document.getElementById('simStep3Math').textContent = `${ratio.toFixed(2)} × 100 = ${pct.toFixed(1)} %`;
+      if (step1) step1.textContent = `${fmt(tActualRaw)} − ${fmt(tSigiRaw)} = ${fmt(diff)} ${unidad}`;
+      if (step2) step2.textContent = `${fmt(diff)} / ${fmt(tActualRaw)} = ${ratio.toFixed(2)}`;
+      if (step3) step3.textContent = `${ratio.toFixed(2)} × 100 = ${pct.toFixed(1)} %`;
 
       if (pct > 0.05) {
         box.className = 'rounded-2xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-emerald-50 border-emerald-300 text-emerald-950';
@@ -1519,24 +2227,33 @@
       }
     }
 
-    // Cerrar modal de fórmula al hacer clic en el fondo oscuro
-    document.getElementById('formulaModal').addEventListener('click', (e) => {
-      if (e.target.id === 'formulaModal') closeFormulaModal();
-    });
+    // Cierre de modales al hacer clic fuera del cuadro
+    const formulaModalEl = document.getElementById('formulaModal');
+    if (formulaModalEl) {
+      formulaModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'formulaModal') closeFormulaModal();
+      });
+    }
+
+    const overviewModalEl = document.getElementById('overviewModal');
+    if (overviewModalEl) {
+      overviewModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'overviewModal') toggleOverview();
+      });
+    }
 
     // =========================================================================
-    // 6. ATAJOS DE TECLADO (BLOQUEANDO AVANCE CUANDO HAY MODAL ABIERTO)
+    // 7. ATAJOS DE TECLADO Y GESTOS TÁCTILES (SWIPE)
     // =========================================================================
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (isFormulaModalOpen()) closeFormulaModal();
         if (isOverviewOpen()) toggleOverview();
         const notes = document.getElementById('notesPanel');
-        if (!notes.classList.contains('hidden')) notes.classList.add('hidden');
+        if (notes && !notes.classList.contains('hidden')) notes.classList.add('hidden');
         return;
       }
 
-      // Si el usuario está escribiendo en un input/select o si un modal está abierto, no avanzar diapositivas
       const tag = document.activeElement ? document.activeElement.tagName : '';
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
       if (isFormulaModalOpen() || isOverviewOpen()) return;
@@ -1553,17 +2270,48 @@
         toggleNotes();
       } else if (e.key === 'g' || e.key === 'G') {
         toggleOverview();
+      } else if (e.key === 'm' || e.key === 'M') {
+        toggleNavMenu();
       }
     });
 
-    // Inicialización al cargar
-    window.addEventListener('DOMContentLoaded', () => {
-      renderSpeakers();
+    // Navegación por deslizamiento táctil (móvil/tablet)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewportEl = document.getElementById('slidesViewport');
+    if (viewportEl) {
+      viewportEl.addEventListener('touchstart', (e) => {
+        if (isFormulaModalOpen() || isOverviewOpen()) return;
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      viewportEl.addEventListener('touchend', (e) => {
+        if (isFormulaModalOpen() || isOverviewOpen()) return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+    }
+
+    // Inicialización segura al cargar el documento
+    function initPresentation() {
       selectDimension(0);
+      selectPillar(0);
       selectFlowStep(0);
       updateSlideView();
       updateFormulaSimulation();
-    });
+      scheduleNavAutoCollapse(3000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPresentation);
+    } else {
+      initPresentation();
+    }
   </script>
 </body>
 </html>
