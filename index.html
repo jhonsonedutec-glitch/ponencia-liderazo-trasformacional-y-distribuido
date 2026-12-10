@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ponencia Magistral | SIGI-AIP MAMM — UNIFSLB Bagua 2026</title>
+  <link rel="canonical" href="https://jhonsonedutec-glitch.github.io/ponencia-liderazo-trasformacional-y-distribuido/" />
+  <meta name="description" content="Liderazgo transformacional y distribuido en el uso de las TIC para la gestión patrimonial mediante el sistema SIGI-AIP MAMM — I.E.E. Manuel Antonio Mesones Muro, Bagua 2026." />
+  <meta property="og:title" content="Ponencia Magistral | SIGI-AIP MAMM — UNIFSLB Bagua 2026" />
+  <meta property="og:description" content="Liderazgo transformacional y distribuido en el uso de las TIC para la gestión patrimonial mediante el sistema SIGI-AIP MAMM." />
+  <meta property="og:url" content="https://jhonsonedutec-glitch.github.io/ponencia-liderazo-trasformacional-y-distribuido/" />
+  <meta property="og:type" content="website" />
 
   <!-- Google Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -403,6 +409,31 @@
             <span class="text-amber-400 font-bold">·</span>
             <span class="text-emerald-300 font-semibold">Bagua, Amazonas, Perú · 2026</span>
           </p>
+
+          <!-- Acceso directo a la Aplicación SIGI-AIP MAMM -->
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://aip-mamm.web.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-display text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-950/40 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              Abrir Aplicación SIGI-AIP MAMM
+            </a>
+            <button
+              type="button"
+              onclick="copiarEnlaceApp(this)"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 font-display text-xs sm:text-sm font-bold transition-all duration-200"
+            >
+              <svg class="w-4 h-4 shrink-0 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copiar enlace de la App</span>
+            </button>
+          </div>
         </div>
 
         <!-- Franja inferior: 3 Ponentes en HTML estático + Docente del Curso -->
@@ -941,7 +972,7 @@
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80">
                   <p class="font-bold text-navy-900">HTTPS + Cámara QR</p>
-                  <p class="text-slate-600 mt-1">Despliegue seguro en <code class="text-emerald-700 font-bold">aip-mamm.web.app</code> para escaneo móvil.</p>
+                  <p class="text-slate-600 mt-1">Despliegue seguro en <a href="https://aip-mamm.web.app" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-400 hover:text-emerald-900 transition"><code class="text-emerald-700 font-bold">aip-mamm.web.app</code></a> para escaneo móvil.</p>
                 </div>
               </div>
             </div>
@@ -1372,23 +1403,60 @@
         </div>
 
         <!-- Cierre institucional y equipo -->
-        <footer class="border-t border-white/10 pt-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div>
-            <p class="font-display text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#FBBF24]">
-              ¡Muchas gracias por su atención!
-            </p>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              UNIFSLB · Escuela Profesional de Educación Tecnológica · I.E.E. Manuel Antonio Mesones Muro — Bagua, 2026
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
-            <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2">
-              <span class="text-emerald-300 font-bold">Ponentes:</span>
-              <span class="text-white ml-1">Gildemister Julca · Lesly Jahaira Cuñachi · Antony Tsakim</span>
+        <footer class="border-t border-white/10 pt-4 space-y-3">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+            <div>
+              <p class="font-display text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#FBBF24]">
+                ¡Muchas gracias por su atención!
+              </p>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                UNIFSLB · Escuela Profesional de Educación Tecnológica · I.E.E. Manuel Antonio Mesones Muro — Bagua, 2026
+              </p>
             </div>
-            <div class="bg-amber-400/15 border border-amber-300/30 rounded-xl px-3.5 py-2">
-              <span class="text-amber-300 font-bold">Docente:</span>
-              <span class="text-white ml-1">Mg. Marcos Alberto Vásquez Vásquez</span>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2">
+                <span class="text-emerald-300 font-bold">Ponentes:</span>
+                <span class="text-white ml-1">Gildemister Julca · Lesly Jahaira Cuñachi · Antony Tsakim</span>
+              </div>
+              <div class="bg-amber-400/15 border border-amber-300/30 rounded-xl px-3.5 py-2">
+                <span class="text-amber-300 font-bold">Docente:</span>
+                <span class="text-white ml-1">Mg. Marcos Alberto Vásquez Vásquez</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enlace oficial de la Aplicación SIGI-AIP MAMM -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white/10 border border-emerald-400/30 rounded-2xl px-4 py-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Aplicación Web SIGI-AIP MAMM:
+              </span>
+              <a
+                href="https://aip-mamm.web.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-[11px] sm:text-xs text-amber-300 hover:underline break-all"
+              >
+                https://aip-mamm.web.app
+              </a>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="copiarEnlaceApp(this)"
+                class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-[11px] font-extrabold transition"
+              >
+                <span>Copiar enlace</span>
+              </button>
+              <a
+                href="https://aip-mamm.web.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition"
+              >
+                Abrir App ↗
+              </a>
             </div>
           </div>
         </footer>
@@ -1571,6 +1639,31 @@
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
     </button>
 
+    <a
+      href="https://aip-mamm.web.app"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Abrir App SIGI-AIP MAMM"
+      aria-label="Abrir App SIGI-AIP MAMM"
+      class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-sky-300 transition"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+      </svg>
+    </a>
+
+    <button
+      type="button"
+      onclick="copiarEnlaceApp(this, true)"
+      title="Copiar enlace de SIGI-AIP MAMM"
+      aria-label="Copiar enlace de SIGI-AIP MAMM"
+      class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-emerald-300 transition"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+      </svg>
+    </button>
+
     <div class="w-px h-4 bg-white/20 mx-0.5"></div>
 
     <button type="button" onclick="collapseNavMenu(true)" title="Retraer menú (M)" aria-label="Retraer menú de navegación" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">
@@ -1579,6 +1672,17 @@
       </svg>
     </button>
   </nav>
+
+  <!-- Notificación discreta al copiar enlace -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 left-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white border border-emerald-400/40 shadow-2xl backdrop-blur-md flex items-center gap-2 text-xs font-bold"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span>Enlace de SIGI-AIP MAMM copiado al portapapeles</span>
+  </div>
 
   <!-- =================================================================== -->
   <!-- LÓGICA INTERACTIVA (JAVASCRIPT VANILLA)                             -->
@@ -1841,7 +1945,7 @@
             <div class="mt-3 pt-2.5 border-t border-white/10 text-center">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-200">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Despliegue HTTPS activo: <span class="font-mono text-amber-300 font-bold">https://aip-mamm.web.app</span>
+                Despliegue HTTPS activo: <a href="https://aip-mamm.web.app" target="_blank" rel="noopener noreferrer" class="font-mono text-amber-300 font-bold hover:underline">https://aip-mamm.web.app</a>
               </span>
             </div>
           </div>
@@ -2295,6 +2399,71 @@
           else prevSlide();
         }
       }, { passive: true });
+    }
+
+    // =========================================================================
+    // 8. ENLACE OFICIAL DE LA APLICACIÓN SIGI-AIP MAMM Y COPIADO AL PORTAPAPELES
+    // =========================================================================
+    const SIGI_APP_URL = 'https://aip-mamm.web.app';
+    let copyToastTimer = null;
+
+    function showCopyToast() {
+      const toast = document.getElementById('copyToast');
+      if (!toast) return;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      copyToastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function copiarEnlaceApp(btn, isIconOnly = false) {
+      const aplicarFeedback = () => {
+        showCopyToast();
+        if (!btn) return;
+        if (isIconOnly) {
+          btn.classList.add('bg-emerald-500/25', 'text-amber-300');
+          setTimeout(() => {
+            btn.classList.remove('bg-emerald-500/25', 'text-amber-300');
+          }, 1800);
+        } else {
+          const labelEl = btn.querySelector('span') || btn;
+          const textoOriginal = labelEl.textContent;
+          labelEl.textContent = '¡Enlace copiado!';
+          btn.classList.add('ring-2', 'ring-amber-300');
+          setTimeout(() => {
+            labelEl.textContent = textoOriginal;
+            btn.classList.remove('ring-2', 'ring-amber-300');
+          }, 2000);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(SIGI_APP_URL).then(aplicarFeedback).catch(() => {
+          fallbackCopyText(SIGI_APP_URL, aplicarFeedback);
+        });
+      } else {
+        fallbackCopyText(SIGI_APP_URL, aplicarFeedback);
+      }
+    }
+
+    function fallbackCopyText(text, onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (onDone) onDone();
+      } catch (err) {
+        // Sin soporte de portapapeles
+      }
+      document.body.removeChild(ta);
     }
 
     // Inicialización segura al cargar el documento
